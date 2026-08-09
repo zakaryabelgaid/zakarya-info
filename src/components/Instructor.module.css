@@ -1,0 +1,67 @@
+.section {
+  background: var(--color-bg);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: var(--color-navy);
+  color: var(--color-white);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.badge {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-amber);
+  color: var(--color-navy);
+  font-size: 1.75rem;
+  font-weight: 800;
+  border-radius: 50%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+}
+
+.highlight {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-amber);
+}
+
+.reassurance {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+html[dir="rtl"] .card {
+  flex-direction: row-reverse;
+}
+
+@media (max-width: 640px) {
+  .card {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  html[dir="rtl"] .card {
+    flex-direction: column;
+  }
+}

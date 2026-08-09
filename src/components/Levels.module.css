@@ -1,0 +1,37 @@
+.section {
+  background: var(--color-white);
+}
+
+.grid {
+  margin-top: 0.5rem;
+}
+
+.card {
+  position: relative;
+  padding-top: 2.5rem;
+}
+
+.levelBadge {
+  position: absolute;
+  top: -0.75rem;
+  inset-inline-start: 1.75rem;
+  background: var(--color-amber);
+  color: var(--color-navy);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 0.5rem;
+}
+
+.desc {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}

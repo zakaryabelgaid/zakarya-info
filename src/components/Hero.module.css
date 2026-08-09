@@ -1,0 +1,88 @@
+.hero {
+  background: linear-gradient(135deg, var(--color-navy) 0%, #243656 100%);
+  color: var(--color-white);
+  padding-block: 5rem 6rem;
+  text-align: center;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hook {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  opacity: 0.85;
+  max-width: 640px;
+}
+
+.title {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  max-width: 800px;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(234, 163, 20, 0.15);
+  border: 1px solid var(--color-amber);
+  color: var(--color-amber);
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.phoneGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.phoneLabel {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.phones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.phoneLink {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-amber);
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.phoneLink:hover {
+  text-decoration: underline;
+}
+
+.separator {
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-block: 3.5rem 4.5rem;
+  }
+}
