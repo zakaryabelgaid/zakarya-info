@@ -39,7 +39,7 @@ export default function Footer() {
             <h3 className={styles.heading}>{t.footer.social}</h3>
             <div className={styles.socials}>
               <a
-                href="https://facebook.com/"
+                href="https://www.facebook.com/profile.php?id=61593946111752"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}
