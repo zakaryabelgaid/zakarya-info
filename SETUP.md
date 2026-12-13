@@ -23,7 +23,7 @@ Open [http://localhost:3000](http://localhost:3000).
 2. Rename the first sheet tab to **Inscriptions**.
 3. Add these column headers in row 1:
 
-   | Date | Name | Phone | Level | Email |
+   | Date | Name | Phone | Level | Subject | Email |
 
 ## 3. Add the Apps Script
 
@@ -39,6 +39,7 @@ function doPost(e) {
     data.name,
     data.phone,
     data.level,
+    data.subject,
     data.email,
   ]);
   return ContentService.createTextOutput(
@@ -66,11 +67,14 @@ Create `.env.local` in the project root:
 ```env
 NEXT_PUBLIC_FORM_ENDPOINT=https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec
 NEXT_PUBLIC_GOOGLE_FORM_URL=https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform
+NEXT_PUBLIC_SITE_URL=https://zakarya-info.vercel.app
 ```
 
 Replace `YOUR_SCRIPT_ID` with your deployed Web App URL.
 
 `NEXT_PUBLIC_GOOGLE_FORM_URL` is optional — it shows a fallback button linking to a Google Form if the Apps Script endpoint is unavailable.
+
+`NEXT_PUBLIC_SITE_URL` is optional — it is used by `sitemap.xml` and `robots.txt` (defaults to `https://zakarya-info.vercel.app`).
 
 Restart the dev server after changing env vars:
 

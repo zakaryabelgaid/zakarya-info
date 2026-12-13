@@ -3,16 +3,24 @@
 import { useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
-export default function DocumentMeta() {
+type Props = {
+  title?: string;
+  description?: string;
+};
+
+export default function DocumentMeta({ title, description }: Props) {
   const { t } = useLanguage();
 
+  const resolvedTitle = title ?? t.meta.title;
+  const resolvedDescription = description ?? t.meta.description;
+
   useEffect(() => {
-    document.title = t.meta.title;
+    document.title = resolvedTitle;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) {
-      desc.setAttribute("content", t.meta.description);
+      desc.setAttribute("content", resolvedDescription);
     }
-  }, [t.meta.title, t.meta.description]);
+  }, [resolvedTitle, resolvedDescription]);
 
   return null;
 }

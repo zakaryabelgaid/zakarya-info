@@ -1,0 +1,120 @@
+.intro {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 1.6rem;
+}
+
+.back:hover {
+  color: var(--accent);
+}
+
+:global(html[dir="rtl"]) .back svg {
+  transform: scaleX(-1);
+}
+
+.heading {
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  margin-block: 0.9rem 0.7rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(185, 127, 15, 0.25);
+  color: #7a5306;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.lead {
+  margin-top: 1rem;
+  color: var(--muted);
+  max-width: 46rem;
+  font-size: 1.05rem;
+}
+
+.body {
+  background: var(--paper);
+}
+
+.h2 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  margin-bottom: 1.4rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  margin-bottom: 2rem;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.topic {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.levelsRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.levelLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-weight: 600;
+  transition: border-color 0.2s ease;
+}
+
+.levelLink:hover {
+  border-color: var(--accent);
+}
+
+.levelTag {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .detailGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

@@ -1,37 +1,96 @@
 .section {
-  background: var(--color-white);
+  background: var(--surface);
+  border-block: 1px solid var(--line);
 }
 
 .grid {
-  margin-top: 0.5rem;
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 }
 
 .card {
   position: relative;
-  padding-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.6rem;
+  min-height: 230px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease, background 0.25s ease;
 }
 
-.levelBadge {
-  position: absolute;
-  top: -0.75rem;
-  inset-inline-start: 1.75rem;
-  background: var(--color-amber);
-  color: var(--color-navy);
-  font-weight: 800;
-  font-size: 0.85rem;
-  padding: 0.35rem 1rem;
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(14, 122, 95, 0.45);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.index {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+html[dir="rtl"] .index {
+  font-family: var(--font-arabic), "Tajawal", sans-serif;
+  letter-spacing: 0;
+}
+
+.tag {
+  padding: 0.25rem 0.6rem;
   border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .title {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-navy);
-  margin-bottom: 0.5rem;
+  color: var(--ink);
+  margin-top: 0.25rem;
 }
 
 .desc {
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.arrow {
+  margin-top: auto;
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover .arrow {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translate(2px, -2px);
 }

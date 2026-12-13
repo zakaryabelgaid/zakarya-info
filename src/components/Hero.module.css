@@ -1,63 +1,86 @@
 .hero {
-  background: linear-gradient(135deg, var(--color-navy) 0%, #243656 100%);
-  color: var(--color-white);
-  padding-block: 5rem 6rem;
-  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: -18%;
+  top: -45%;
+  width: min(45rem, 90vw);
+  height: min(45rem, 90vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(14, 122, 95, 0.16),
+    transparent 62%
+  );
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -16%;
+  bottom: -38%;
+  width: min(34rem, 80vw);
+  height: min(34rem, 80vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(185, 127, 15, 0.12),
+    transparent 62%
+  );
+  pointer-events: none;
 }
 
 .inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
-}
-
-.hook {
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
-  opacity: 0.85;
-  max-width: 640px;
+  text-align: center;
+  gap: 1.1rem;
 }
 
 .title {
-  font-size: clamp(2rem, 6vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.15;
-  max-width: 800px;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  max-width: 22ch;
+  color: var(--ink);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  max-width: 620px;
 }
 
 .badge {
-  display: inline-block;
-  background: rgba(234, 163, 20, 0.15);
-  border: 1px solid var(--color-amber);
-  color: var(--color-amber);
-  padding: 0.6rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
   border-radius: 999px;
-  font-size: clamp(0.85rem, 2vw, 1rem);
+  background: var(--gold-soft);
+  border: 1px solid rgba(185, 127, 15, 0.25);
+  color: #7a5306;
+  font-size: 0.82rem;
   font-weight: 600;
-  margin-top: 0.5rem;
 }
 
 .actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+  justify-content: center;
+  gap: 1rem 1.6rem;
+  margin-top: 0.5rem;
 }
 
 .phoneGroup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.phoneLabel {
-  font-size: 0.9rem;
-  opacity: 0.75;
-}
-
-.phones {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -65,24 +88,93 @@
   justify-content: center;
 }
 
+.phoneLabel {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.phones {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  direction: ltr;
+}
+
 .phoneLink {
   font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--color-amber);
-  direction: ltr;
-  unicode-bidi: embed;
+  font-size: 0.92rem;
+  color: var(--ink);
+  border-bottom: 1px dashed var(--line);
 }
 
 .phoneLink:hover {
-  text-decoration: underline;
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .separator {
-  opacity: 0.5;
+  color: var(--line);
 }
 
-@media (max-width: 768px) {
-  .hero {
-    padding-block: 3.5rem 4.5rem;
+.stats {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.stat {
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.stat + .stat {
+  border-inline-start: 1px solid var(--line);
+}
+
+.statValue {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  color: var(--accent-strong);
+  line-height: 1.2;
+}
+
+html[dir="rtl"] .statValue {
+  font-family: var(--font-arabic), "Tajawal", sans-serif;
+}
+
+.statLabel {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat + .stat {
+    border-inline-start: none;
+  }
+
+  .stat:nth-child(even) {
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
   }
 }
